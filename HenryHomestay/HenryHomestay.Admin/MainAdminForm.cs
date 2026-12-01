@@ -7,7 +7,7 @@ using HenryHomestay.Core.Models;
 using HenryHomestay.DAL;
 
 namespace HenryHomestay.Admin;
-
+//Giao diện chính cảu admin
 public class MainAdminForm : Form
 {
     // Warm Hospitality Color Palette (matching D:\Csharp\admin\admin.css)

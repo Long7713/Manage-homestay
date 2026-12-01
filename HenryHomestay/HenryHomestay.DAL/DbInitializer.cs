@@ -2,7 +2,7 @@ using HenryHomestay.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace HenryHomestay.DAL;
-
+//File khởi tạo dữ liệu(nếu chưa có) và nạp dữ liệu mẫu
 public static class DbInitializer
 {
     public static void Initialize()

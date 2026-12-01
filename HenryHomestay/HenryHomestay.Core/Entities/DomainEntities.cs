@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HenryHomestay.Core.Entities;
-
+//file mục đích tạo 1 lớp bảo vệ thông tin bảo mật của khách,thông tin phòng, thông tin đơn, khách liên hệ trong csdl qua các phương thức gọi
 [Table("users")]
 public class User
 {

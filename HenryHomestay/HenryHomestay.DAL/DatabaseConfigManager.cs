@@ -3,21 +3,23 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace HenryHomestay.DAL;
+//File phương thức kết nối với DTB
 
 public class DbConnectionConfig
 {
+    //Thông tin cấu hinhg kết nối CSDL
     public string Provider { get; set; } = "Auto"; // SqlServer, Sqlite, Auto
     public string SqlServerConnectionString { get; set; } =
         "Server=.\\SQLEXPRESS;Database=HenryHomestayDB;Trusted_Connection=True;TrustServerCertificate=True;Connect Timeout=3;";
 }
-
+//Đọc,lưu cấu hình, chọn CSDL, tạo DbContext
 public static class DatabaseConfigManager
 {
     private static string? _resolvedProvider;
     private static string? _resolvedConnStr;
     private static readonly object _lock = new();
 
-    public static string GetSolutionRoot()
+    public static string GetSolutionRoot() //Tìm thư mục gốc của Solution
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir != null)
@@ -33,7 +35,7 @@ public static class DatabaseConfigManager
         return @"D:\Csharp\HenryHomestay";
     }
 
-    public static string GetWorkspaceRoot()
+    public static string GetWorkspaceRoot()//Tìm thư mục cha chứa dự án
     {
         var slnRoot = GetSolutionRoot();
         var parent = Directory.GetParent(slnRoot);
@@ -45,9 +47,9 @@ public static class DatabaseConfigManager
         return @"D:\Csharp";
     }
 
-    public static string ConfigFilePath => Path.Combine(GetSolutionRoot(), "dbconfig.json");
+    public static string ConfigFilePath => Path.Combine(GetSolutionRoot(), "dbconfig.json");//Đường dẫn file lưu cấu hình kết nối
     public static string SharedSqlitePath => Path.Combine(GetSolutionRoot(), "HenryHomestayShared.db");
-
+    //Đọc file
     public static DbConnectionConfig LoadConfig()
     {
         try
@@ -59,7 +61,7 @@ public static class DatabaseConfigManager
                 if (cfg != null) return cfg;
             }
         }
-        catch
+        catch//Nếu đọc không được thì bỏ qua và dùng cấu hình mặc định
         {
             // Ignore and use default
         }
@@ -68,7 +70,7 @@ public static class DatabaseConfigManager
         SaveConfig(defaultCfg);
         return defaultCfg;
     }
-
+//Lưu cấu hình đã thay đổi 
     public static void SaveConfig(DbConnectionConfig config)
     {
         try
@@ -86,7 +88,7 @@ public static class DatabaseConfigManager
             // Ignore write errors
         }
     }
-
+//Thử kết nối SQL Sever, được trả true,error trống, lỗi trả false,error chứa thông báo lỗi
     public static bool TrySqlServerConnection(string connectionString, out string error)
     {
         error = string.Empty;
@@ -111,7 +113,7 @@ public static class DatabaseConfigManager
             return false;
         }
     }
-
+    //Chọn Database
     public static (string Provider, string ConnectionString) ResolveActiveConnection()
     {
         lock (_lock)
@@ -162,7 +164,7 @@ public static class DatabaseConfigManager
             return (_resolvedProvider, _resolvedConnStr);
         }
     }
-
+    //Cấu hình EF CORE dùng SQL
     public static void ConfigureDbContext(DbContextOptionsBuilder optionsBuilder)
     {
         var (provider, connStr) = ResolveActiveConnection();
@@ -175,7 +177,7 @@ public static class DatabaseConfigManager
             optionsBuilder.UseSqlite(connStr);
         }
     }
-
+    //Tạo 1 DbContenxt để truy vấn CSDL
     public static HenryDbContext CreateDbContext()
     {
         var builder = new DbContextOptionsBuilder<HenryDbContext>();
@@ -183,7 +185,7 @@ public static class DatabaseConfigManager
         return new HenryDbContext(builder.Options);
     }
 
-    public static string GetActiveDatabaseSummary()
+    public static string GetActiveDatabaseSummary()//Trả về chuỗi mô tả CSDL đang dùng để hiện thị
     {
         var (provider, connStr) = ResolveActiveConnection();
         if (provider == "SqlServer")

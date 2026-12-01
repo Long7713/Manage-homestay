@@ -4,9 +4,10 @@ using HenryHomestay.DAL;
 using Microsoft.EntityFrameworkCore;
 
 namespace HenryHomestay.BLL;
-
+//Phần này của khách, khi Khách vào web thì các trường hợp này xảy ra
 public class AuthService
 {
+    //đăng nhập
     public OperationResult<User> Login(string account, string password, bool requireAdminOrStaff = false)
     {
         if (string.IsNullOrWhiteSpace(account) || string.IsNullOrWhiteSpace(password))
@@ -31,7 +32,7 @@ public class AuthService
 
         return OperationResult<User>.Ok(user, $"Xin chào {user.FullName}!");
     }
-
+    //Đăng ký
     public OperationResult<User> RegisterCustomer(string fullName, string email, string phone, string password, string? cccd = null)
     {
         if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(email) ||
@@ -68,13 +69,13 @@ public class AuthService
 
         return OperationResult<User>.Ok(user, "Đăng ký tài khoản thành công!");
     }
-
+    //Hàm tìm id của của khách xem có bị khóa không
     public User? GetUserById(long userId)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
         return db.Users.FirstOrDefault(u => u.Id == userId && !u.IsLocked);
     }
-
+    //Cập nhật thông tin
     public OperationResult<User> UpdateProfile(long userId, string fullName, string email, string phone, string? cccd, DateTime? dob)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -101,7 +102,7 @@ public class AuthService
 
         return OperationResult<User>.Ok(user, "Đã cập nhật hồ sơ cá nhân thành công.");
     }
-
+    //Đổi mật khẩu(Phần này phải chia ra khác với chỉnh sửa thông tin là vì phương thức mật khẩu cần nhiều phương thức tương tác)
     public OperationResult ChangePassword(long userId, string currentPassword, string newPassword)
     {
         if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 6)
@@ -121,9 +122,10 @@ public class AuthService
         return OperationResult.Ok("Đổi mật khẩu thành công.");
     }
 }
-
+//Thao tác với các phòng
 public class RoomService
-{
+{   
+    //Tìm phòng theo loại, trạng thái
     public List<RoomDisplayDto> GetRooms(bool includeHidden = false, long? currentUserId = null)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -183,7 +185,7 @@ public class RoomService
             };
         }).ToList();
     }
-
+    //Tìm phòng để đặt()
     public List<RoomDisplayDto> SearchRooms(
         DateTime? checkIn,
         DateTime? checkOut,
@@ -209,7 +211,7 @@ public class RoomService
                 .Select(rn => rn.RoomId)
                 .ToHashSet();
         }
-
+        //Theo yêu cầu đã nhập
         return allRooms.Where(r =>
             !busyRoomIds.Contains(r.Id) &&
             r.MaxGuests >= Math.Max(1, guests) &&
@@ -220,7 +222,7 @@ public class RoomService
             (amenityCodes == null || amenityCodes.Count == 0 || amenityCodes.All(a => r.AmenityCodes.Contains(a)))
         ).ToList();
     }
-
+    // Trạng thái phòng có được hiện trên trang web của khách không
     public RoomDisplayDto? GetRoomByCodeOrId(string? codeOrId, long? currentUserId = null)
     {
         var rooms = GetRooms(includeHidden: true, currentUserId: currentUserId);
@@ -231,19 +233,19 @@ public class RoomService
             r.RoomCode.Equals(codeOrId, StringComparison.OrdinalIgnoreCase) ||
             r.Id.ToString() == codeOrId);
     }
-
+    //Chọn phòng theo loại
     public List<RoomType> GetRoomTypes()
     {
         using var db = DatabaseConfigManager.CreateDbContext();
         return db.RoomTypes.OrderBy(t => t.Id).ToList();
     }
-
+    //Chọn theo tiện nghi 
     public List<Amenity> GetAllAmenities()
     {
         using var db = DatabaseConfigManager.CreateDbContext();
         return db.Amenities.OrderBy(a => a.Id).ToList();
     }
-
+    //Lưu đơn(thì phải chọn xong phòng,lưu phòng được chọn)
     public OperationResult SaveRoom(
         int? id,
         string roomCode,
@@ -333,7 +335,7 @@ public class RoomService
         db.SaveChanges();
         return OperationResult.Ok(id.HasValue ? "Đã lưu thay đổi thông tin phòng." : "Đã thêm phòng mới thành công.");
     }
-
+    //Chuyển đội trạng thái phòng, đã bị ẩn hay vẫn còn hoạt động
     public OperationResult ToggleRoomVisibility(int roomId)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -345,7 +347,7 @@ public class RoomService
         db.SaveChanges();
         return OperationResult.Ok(room.Status == "ACTIVE" ? "Đã hiển thị phòng trên website." : "Đã ẩn phòng khỏi website.");
     }
-
+    //Xóa phòng nếu chưa có đơn nào với phòng đó
     public OperationResult DeleteRoom(int roomId)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -359,7 +361,7 @@ public class RoomService
         db.SaveChanges();
         return OperationResult.Ok($"Đã xóa phòng {room.Name}.");
     }
-
+    //Lưu/bỏ lưu phòng yêu thích 
     public bool ToggleSavedRoom(long userId, int roomId)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -375,9 +377,10 @@ public class RoomService
         return true;
     }
 }
-
+//Quản lý vòng đời của đơn đặt phòng 
 public class BookingService
 {
+    //Lấy danh sách đơn đã đặt
     public List<BookingSummaryDto> GetBookings(
         string? keyword = null,
         string? status = null,
@@ -420,7 +423,7 @@ public class BookingService
 
         return list.Select(MapToSummaryDto).ToList();
     }
-
+    //Lấy chi tiết một đơn
     public BookingSummaryDto? GetBookingByCodeOrId(string? code = null, long? id = null)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -440,7 +443,7 @@ public class BookingService
 
         return bk == null ? null : MapToSummaryDto(bk);
     }
-
+    //Chuyển dữ liệu đơn sang dạng để hiển thị nội bộ
     private static BookingSummaryDto MapToSummaryDto(Booking b)
     {
         var br = b.BookingRooms.FirstOrDefault();
@@ -483,7 +486,7 @@ public class BookingService
             CancelledAt = b.CancelledAt
         };
     }
-
+    //Tạo đơn mới
     public OperationResult<BookingSummaryDto> CreateBooking(
         long? userId,
         int roomId,
@@ -651,7 +654,7 @@ public class BookingService
         var summary = GetBookingByCodeOrId(bk.BookingCode)!;
         return OperationResult<BookingSummaryDto>.Ok(summary, $"Đặt phòng thành công! Mã đơn của bạn là {bk.BookingCode}.");
     }
-
+    //Đổi ngày hoặc phòng
     public OperationResult UpdateBookingScheduleOrRoom(long bookingId, DateTime newCheckIn, DateTime newCheckOut, int newRoomId)
     {
         var ci = newCheckIn.Date;
@@ -744,7 +747,7 @@ public class BookingService
         db.SaveChanges();
         return OperationResult.Ok($"Đã cập nhật đơn {bk.BookingCode} thành công.");
     }
-
+    //Chuyển trạng thái đơn
     public OperationResult AdvanceBookingStatus(long bookingId, string targetStatus)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -761,7 +764,7 @@ public class BookingService
 
         return OperationResult.Ok($"Đã chuyển trạng thái đơn {bk.BookingCode} sang '{BookingSummaryDto.ToVietnameseStatus(targetStatus)}'.");
     }
-
+    //Hủy đơn 
     public OperationResult CancelBooking(long bookingId, long? cancelledByUserId = null, string? reason = null)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -812,9 +815,10 @@ public class BookingService
         return OperationResult.Ok(msg);
     }
 }
-
+//Phương thức thanh toán
 public class PaymentService
 {
+    //Đưa các phương thức thanh toán
     public List<PaymentSummaryDto> GetPayments(bool onlyPending = false)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -843,7 +847,7 @@ public class PaymentService
             ConfirmedAt = p.ConfirmedAt
         }).ToList();
     }
-
+    //Xác nhận phương thức thanh toán, xác nhận đơn
     public OperationResult ConfirmPayment(long paymentId, long? staffUserId = null)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -871,7 +875,7 @@ public class PaymentService
         db.SaveChanges();
         return OperationResult.Ok($"Đã xác nhận thanh toán đơn {payment.Booking?.BookingCode}.");
     }
-
+    //Xác nhận hoàn tiền
     public OperationResult ConfirmRefund(long bookingId, long? staffUserId = null)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -910,9 +914,10 @@ public class PaymentService
         return OperationResult.Ok($"Đã xác nhận hoàn tiền {bk.PaidAmount:N0} ₫ cho đơn {bk.BookingCode}.");
     }
 }
-
+//Các phương thức tác động lên khách từ nhân viên
 public class UserService
 {
+    //Xuất danh sách khách
     public List<User> GetCustomers(string? keyword = null)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -932,7 +937,7 @@ public class UserService
         }
         return list;
     }
-
+    //Xuất danh sách nhân viên
     public List<User> GetStaffMembers(string? keyword = null)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -952,7 +957,7 @@ public class UserService
         }
         return list;
     }
-
+    //Lưu thông tin nhân viên
     public OperationResult SaveStaff(
         long? id,
         string fullName,
@@ -1004,7 +1009,7 @@ public class UserService
         db.SaveChanges();
         return OperationResult.Ok(id.HasValue ? "Đã lưu thông tin nhân viên." : "Đã thêm nhân viên mới (mật khẩu mặc định: 123456).");
     }
-
+    //Chuyển đổi trạng thái của tài khoản nhân viên
     public OperationResult ToggleUserLock(long userId)
     {
         using var db = DatabaseConfigManager.CreateDbContext();
@@ -1018,15 +1023,16 @@ public class UserService
         return OperationResult.Ok(user.IsLocked ? $"Đã khóa tài khoản {user.FullName}." : $"Đã mở khóa tài khoản {user.FullName}.");
     }
 }
-
+//Thao tác chung của hệ thống
 public class SystemService
 {
+    //Đọc cấu hình(ngân hàng,tỷ lệ cọc,QR,..)
     public SystemSetting GetSettings()
     {
         using var db = DatabaseConfigManager.CreateDbContext();
         return db.SystemSettings.FirstOrDefault() ?? new SystemSetting();
     }
-
+    //Lưu thông tin ngân hàng,sdt liên hệ
     public OperationResult SaveSettings(string bankName, string accountNumber, string accountHolder, string contactPhone, byte depositPercent, string? qrUrl = null, long? updatedBy = null)
     {
         if (string.IsNullOrWhiteSpace(bankName) || string.IsNullOrWhiteSpace(accountNumber) ||
@@ -1057,12 +1063,12 @@ public class SystemService
         db.SaveChanges();
         return OperationResult.Ok("Đã lưu cấu hình hệ thống thành công.");
     }
-
+    //Khôi phục thông tin hệ thống mặc định
     public OperationResult ResetDefaultSettings()
     {
         return SaveSettings("MB Bank", "0708670042", "Võ Văn Việt", "0795443500", 30, "assets/images/payment-qr.svg");
     }
-
+    //Lưu tin nhắn từ khách gửi form liên hệ khi có tình huống đặc biệt
     public OperationResult SubmitContactInquiry(string fullName, string phone, string email, string? serviceType, DateTime? stayDate, string? message, long? userId = null)
     {
         if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(phone) || string.IsNullOrWhiteSpace(email))
@@ -1084,7 +1090,7 @@ public class SystemService
         db.SaveChanges();
         return OperationResult.Ok("Cảm ơn bạn! HENRY đã tiếp nhận thông tin và sẽ phản hồi trong thời gian sớm nhất.");
     }
-
+    //Thống kê số phòng, đơn theo trạng thái, doanh thu, số khách và nhân viên 
     public DashboardStatsDto GetDashboardStats()
     {
         using var db = DatabaseConfigManager.CreateDbContext();
