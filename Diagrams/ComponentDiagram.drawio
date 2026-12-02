@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net" agent="HenryHomestay">
+  <diagram id="component-diagram" name="Component Diagram - Henry Homestay">
+    <mxGraphModel dx="638" dy="480" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1050" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#000000;fontFamily=Segoe UI;" value="Component Diagram: Hệ thống Quản lý &amp; Đặt phòng HENRY HOMESTAY" vertex="1">
+          <mxGeometry height="35" width="760" x="320" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;verticalAlign=bottom;align=left;spacingLeft=14;spacingBottom=10;fontSize=13;fontStyle=1;fontColor=#000000;fontFamily=Segoe UI;" value="Henry Homestay System&#xa;[Software System]" vertex="1">
+          <mxGeometry height="940" width="1320" x="20" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="web-ui" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;Web UI (Khách hàng)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[HTML / CSS / JavaScript]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Trang chủ, Tìm &amp; Chi tiết phòng,&lt;br&gt;Đặt phòng &amp; Thanh toán QR, Hồ sơ&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="280" x="230" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="desktop-ui" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;Desktop Admin UI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[C# Windows Forms]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;LoginForm, MainAdminForm, AdminDialogs:&lt;br&gt;Quản lý Phòng, Đơn, Thanh toán, Nhân sự&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="300" x="860" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="web-ctrl" parent="1" style="shape=component;jettyWidth=16;jettyHeight=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;align=center;" value="&lt;b&gt;HomestayWebController&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Component: ASP.NET Core MVC]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Render trang HTML, sinh data.js động,&lt;br&gt;REST API (/api/auth, /api/bookings, /api/rooms, /api/settings/qr-image)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="400" x="170" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="bll-boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=12;fontStyle=1;fontColor=#000000;fontFamily=Segoe UI;" value="HenryHomestay.BLL [Business Logic Layer]" vertex="1">
+          <mxGeometry height="255" width="1240" x="80" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-auth" parent="1" style="shape=component;jettyWidth=14;jettyHeight=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;AuthService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Component: BLL]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Đăng nhập, phân quyền,&lt;br&gt;đăng ký, hồ sơ, mật khẩu&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="185" x="105" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-room" parent="1" style="shape=component;jettyWidth=14;jettyHeight=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;RoomService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Component: BLL]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Tìm phòng trống, lọc,&lt;br&gt;CRUD phòng, phòng đã lưu&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="185" x="305" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-booking" parent="1" style="shape=component;jettyWidth=14;jettyHeight=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;BookingService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Component: BLL]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Đặt phòng, chống trùng lịch,&lt;br&gt;đổi lịch/phòng, hủy &amp; hoàn cọc 24h&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="195" x="505" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-payment" parent="1" style="shape=component;jettyWidth=14;jettyHeight=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;PaymentService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Component: BLL]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Quản lý giao dịch,&lt;br&gt;xác nhận thu tiền &amp; hoàn tiền&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="185" x="715" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-user" parent="1" style="shape=component;jettyWidth=14;jettyHeight=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;UserService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Component: BLL]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Quản lý khách hàng,&lt;br&gt;nhân viên, khóa/mở tài khoản&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="185" x="915" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-system" parent="1" style="shape=component;jettyWidth=14;jettyHeight=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;SystemService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Component: BLL]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Cấu hình ngân hàng, mã QR,&lt;br&gt;% cọc, tiếp nhận liên hệ&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="185" x="1115" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-core" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;HenryHomestay.Core&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;[Shared Library: 13 Domain Entities &amp; DTOs]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="720" x="340" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-dal" parent="1" style="shape=component;jettyWidth=16;jettyHeight=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;HenryHomestay.DAL (HenryDbContext &amp; DatabaseConfigManager)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Component: Entity Framework Core]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Ánh xạ ORM 13 bảng chuẩn 3NF, quản lý chuỗi kết nối dùng chung (dbconfig.json), khởi tạo dữ liệu mẫu&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="660" x="370" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="db-sql" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;HenryHomestayDB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Database: Microsoft SQL Server]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;13 bảng chuẩn 3NF (users, rooms,&lt;br&gt;bookings, room_nights, payments, ...)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="280" x="450" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="file-store" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Segoe UI;fontSize=12;" value="&lt;b&gt;Image File Storage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Local Storage: wwwroot/assets/images]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Lưu ảnh phòng &amp; ảnh mã QR chuyển khoản&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="270" x="870" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="e-web-ctrl" edge="1" parent="1" source="web-ui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;labelBackgroundColor=#ffffff;" target="web-ctrl" value="Gọi HTTP / JSON API">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ctrl-bll" edge="1" parent="1" source="web-ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;labelBackgroundColor=#ffffff;" target="bll-boundary" value="Gọi dịch vụ nghiệp vụ (DI)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="380" />
+              <mxPoint x="370" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-desktop-bll" edge="1" parent="1" source="desktop-ui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;labelBackgroundColor=#ffffff;" target="bll-boundary" value="Gọi trực tiếp các Service (BLL)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="300" />
+              <mxPoint x="1010" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-desktop-img" edge="1" parent="1" source="desktop-ui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;labelBackgroundColor=#ffffff;" target="file-store" value="Sao chép ảnh QR &amp; phòng">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1340" y="140" />
+              <mxPoint x="1340" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ctrl-img" edge="1" parent="1" source="web-ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;labelBackgroundColor=#ffffff;" target="file-store" value="Đọc &amp; trả ảnh QR / ảnh phòng">
+          <mxGeometry relative="1" x="0.2" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="60" y="300" />
+              <mxPoint x="60" y="985" />
+              <mxPoint x="1005" y="985" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-bll-dal" edge="1" parent="1" source="bll-boundary" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;labelBackgroundColor=#ffffff;" target="comp-dal" value="Truy vấn &amp; lưu dữ liệu qua EF Core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dal-db" edge="1" parent="1" source="comp-dal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;labelBackgroundColor=#ffffff;" target="db-sql" value="Đọc / Ghi dữ liệu (T-SQL / TCP)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="815" />
+              <mxPoint x="590" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

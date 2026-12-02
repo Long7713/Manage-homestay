@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net" agent="HenryHomestay">
+  <diagram id="code-diagram" name="Code Diagram - Henry Homestay">
+    <mxGraphModel dx="1717" dy="993" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1120" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontStyle=1;fontColor=#000000;fontFamily=Segoe UI;" value="Code View: Henry Homestay — Nghiệp vụ Đặt phòng, Thanh toán &amp; Cấu hình" vertex="1">
+          <mxGeometry height="32" width="800" x="300" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg" parent="1" style="shape=folder;fontStyle=1;tabWidth=360;tabHeight=28;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;rounded=0;shadow=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;fontFamily=Segoe UI;verticalAlign=top;align=left;spacingLeft=10;" value="HenryHomestay.BLL &amp; HenryHomestay.Core.Entities" vertex="1">
+          <mxGeometry height="1010" width="1320" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ctrl" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;«Controller»&lt;br/&gt;HomestayWebController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;- _bookingService : BookingService&lt;br/&gt;- _roomService : RoomService&lt;br/&gt;- _systemService : SystemService&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ GetDynamicDataJs() : IActionResult&lt;br/&gt;+ ApiCreateBooking(req) : IActionResult&lt;br/&gt;+ ApiCancelBooking(req) : IActionResult&lt;br/&gt;+ GetQrImage() : IActionResult&lt;/p&gt;" vertex="1">
+          <mxGeometry height="175" width="290" x="90" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-admin" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;«WinForms»&lt;br/&gt;MainAdminForm&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;- _bookingService : BookingService&lt;br/&gt;- _paymentService : PaymentService&lt;br/&gt;- _systemService : SystemService&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ NavigateTo(route : string) : void&lt;br/&gt;- RenderRoomsView() : void&lt;br/&gt;- RenderOrdersView() : void&lt;br/&gt;- RenderPaymentsView() : void&lt;br/&gt;- RenderSettingsView() : void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="190" width="290" x="1000" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-bksrv" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;«Service»&lt;br/&gt;BookingService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ GetBookings(...) : List&amp;lt;BookingSummaryDto&amp;gt;&lt;br/&gt;+ CreateBooking(...) : OperationResult&amp;lt;BookingSummaryDto&amp;gt;&lt;br/&gt;+ UpdateBookingScheduleOrRoom(...) : OperationResult&lt;br/&gt;+ AdvanceBookingStatus(id, status) : OperationResult&lt;br/&gt;+ CancelBooking(id, userId, reason) : OperationResult&lt;/p&gt;" vertex="1">
+          <mxGeometry height="135" width="350" x="90" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-paysrv" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;«Service»&lt;br/&gt;PaymentService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ GetPayments(onlyPending) : List&amp;lt;PaymentSummaryDto&amp;gt;&lt;br/&gt;+ ConfirmPayment(paymentId, staffId) : OperationResult&lt;br/&gt;+ ConfirmRefund(bookingId, staffId) : OperationResult&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="350" x="520" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-syssrv" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;«Service»&lt;br/&gt;SystemService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ GetSettings() : SystemSetting&lt;br/&gt;+ SaveSettings(bank, acc, holder, phone, pct, qr) : OperationResult&lt;br/&gt;+ SubmitContactInquiry(...) : OperationResult&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="370" x="940" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-dbctx" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;«DbContext»&lt;br/&gt;HenryDbContext&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ Users : DbSet&amp;lt;User&amp;gt;&lt;br/&gt;+ Rooms : DbSet&amp;lt;Room&amp;gt;&lt;br/&gt;+ Bookings : DbSet&amp;lt;Booking&amp;gt;&lt;br/&gt;+ BookingRooms : DbSet&amp;lt;BookingRoom&amp;gt;&lt;br/&gt;+ RoomNights : DbSet&amp;lt;RoomNight&amp;gt;&lt;br/&gt;+ Payments : DbSet&amp;lt;Payment&amp;gt;&lt;br/&gt;+ SystemSettings : DbSet&amp;lt;SystemSetting&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ SaveChanges() : int&lt;/p&gt;" vertex="1">
+          <mxGeometry height="185" width="320" x="520" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-user" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;User&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ Id : long&lt;br/&gt;+ FullName : string&lt;br/&gt;+ Email : string&lt;br/&gt;+ Phone : string&lt;br/&gt;+ Role : string&lt;br/&gt;+ IsLocked : bool&lt;/p&gt;" vertex="1">
+          <mxGeometry height="145" width="175" x="80" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-booking" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Booking&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ Id : long&lt;br/&gt;+ BookingCode : string&lt;br/&gt;+ UserId : long&lt;br/&gt;+ CheckInDate : DateTime&lt;br/&gt;+ CheckOutDate : DateTime&lt;br/&gt;+ TotalAmount : decimal&lt;br/&gt;+ PaidAmount : decimal&lt;br/&gt;+ Status : string&lt;br/&gt;+ RefundStatus : string&lt;/p&gt;" vertex="1">
+          <mxGeometry height="185" width="205" x="305" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-roomnight" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;RoomNight&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ RoomId : int [PK]&lt;br/&gt;+ StayDate : DateTime [PK]&lt;br/&gt;+ BookingId : long&lt;/p&gt;" vertex="1">
+          <mxGeometry height="95" width="185" x="560" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-room" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Room&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ Id : int&lt;br/&gt;+ RoomCode : string&lt;br/&gt;+ Name : string&lt;br/&gt;+ MaxGuests : byte&lt;br/&gt;+ AllowPets : bool&lt;br/&gt;+ PricePerNight : decimal&lt;br/&gt;+ Status : string&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="175" x="795" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-payment" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Payment&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ Id : long&lt;br/&gt;+ PaymentCode : string&lt;br/&gt;+ BookingId : long&lt;br/&gt;+ Amount : decimal&lt;br/&gt;+ Type : string&lt;br/&gt;+ Method : string&lt;br/&gt;+ Status : string&lt;/p&gt;" vertex="1">
+          <mxGeometry height="150" width="185" x="560" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-sysset" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Segoe UI;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;SystemSetting&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;/&gt;&lt;p style=&quot;margin:0;margin-left:6px;&quot;&gt;+ Id : byte = 1&lt;br/&gt;+ QrCodeUrl : string&lt;br/&gt;+ BankName : string&lt;br/&gt;+ BankAccountNumber : string&lt;br/&gt;+ BankAccountHolder : string&lt;br/&gt;+ ContactPhone : string&lt;br/&gt;+ DepositPercent : byte&lt;br/&gt;+ ChangeCancelHours : short&lt;/p&gt;" vertex="1">
+          <mxGeometry height="175" width="230" x="1030" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-ctrl-bk" edge="1" parent="1" source="cls-ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-bksrv" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-ctrl-sys" edge="1" parent="1" source="cls-ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-syssrv" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="235" y="325" />
+              <mxPoint x="1040" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-adm-pay" edge="1" parent="1" source="cls-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-paysrv" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="695" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-adm-sys" edge="1" parent="1" source="cls-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-syssrv" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-bk-db" edge="1" parent="1" source="cls-bksrv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-dbctx" value="reads / writes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="265" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-pay-db" edge="1" parent="1" source="cls-paysrv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-dbctx" value="reads / writes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-sys-db" edge="1" parent="1" source="cls-syssrv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-dbctx" value="reads / writes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1125" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-user-bk" edge="1" parent="1" source="cls-user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-booking" value="1        0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-bk-pay" edge="1" parent="1" source="cls-booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-payment" value="1      0..*">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="830" />
+              <mxPoint x="535" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-bk-rn" edge="1" parent="1" source="cls-booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-roomnight" value="1          1..*">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="965" />
+              <mxPoint x="535" y="965" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-rm-rn" edge="1" parent="1" source="cls-roomnight" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-room" value="1..*       1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-sys-ent" edge="1" parent="1" source="cls-syssrv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="cls-sysset" value="manages">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="640" />
+              <mxPoint x="1200" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
