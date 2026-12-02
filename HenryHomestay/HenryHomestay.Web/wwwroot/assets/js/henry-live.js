@@ -3,14 +3,15 @@
  * Kết nối trực tiếp giao diện HTML/CSS/JS với CSDL thông qua Controllers & BLL
  * ============================================================================ */
 window.HenryLive = (function () {
-  const money = (v) => new Intl.NumberFormat('vi-VN').format(Math.round(v || 0)) + ' ₫';
+  const money = (v) => new Intl.NumberFormat('vi-VN').format(Math.round(v || 0)) + ' ₫';//định dạng đơn vị tiền tệ
   const fmtDateVi = (isoStr) => {
     if (!isoStr) return '';
     const d = new Date(isoStr.slice(0, 10) + 'T12:00:00');
     return d.toLocaleDateString('vi-VN', { day: '2-digit', month: 'long', year: 'numeric' });
-  };
+  };//Đổi dạng ngày thành dạng thường ngày Việt
 
-  function isUserAuthenticated() {
+  function isUserAuthenticated() //Kiểm tra đã đăng nhập và cấp cookie chauw
+  {
     if (document.body && document.body.dataset.auth === 'guest') {
       if (typeof HenryData !== 'undefined') HenryData.currentUser = null;
       return false;
@@ -27,7 +28,7 @@ window.HenryLive = (function () {
 
   // Immediately enforce auth state before any rendering
   isUserAuthenticated();
-
+  //Hàm hiện yêu cầu đăng nhập, đăng ký
   function showAuthRequiredModal() {
     if (typeof showToast === 'function') {
       showToast('Vui lòng đăng nhập hoặc đăng ký tài khoản để đặt phòng!');
@@ -68,7 +69,7 @@ window.HenryLive = (function () {
     }
     document.body.style.overflow = 'hidden';
   }
-
+//Hàm đóng hộp thoại đó
   function closeAuthRequiredModal() {
     const modal = document.getElementById('authRequiredModal');
     if (modal) {
@@ -83,7 +84,8 @@ window.HenryLive = (function () {
   window.showBookingAuthModal = showAuthRequiredModal;
   window.closeBookingAuthModal = closeAuthRequiredModal;
 
-  async function postJson(url, payload) {
+  async function postJson(url, payload) //gửi dữ liệu JSON qua BE bằng POSt, nhận kết quả
+  {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -91,7 +93,7 @@ window.HenryLive = (function () {
     });
     return await res.json();
   }
-
+//Gọi API để lưu/bỏ phòng yêu thích
   async function toggleSavedRoom(roomCode) {
     try {
       await postJson('/api/rooms/toggle-saved', { roomCode });
@@ -99,7 +101,7 @@ window.HenryLive = (function () {
       // Ignore if guest
     }
   }
-
+//Hiện tên trên thanh công cụ, nếu thấy chưa thì hiện nút đăng nhập/đăng ký. NẾu đăng nhập rồi thì có nút đăng xuất
   function syncHeaderUser() {
     document.querySelectorAll('header nav a[href="rooms.html"], #main-navigation a[href="rooms.html"], [data-purpose="nav-links"] a[href="rooms.html"]').forEach(a => a.remove());
     const authed = isUserAuthenticated();
@@ -177,7 +179,7 @@ window.HenryLive = (function () {
       });
     });
   }
-
+  //Xử lý form đăng ký, ghi nhận thành hồ sơ 
   function initAuthPages() {
     const loginForm = document.getElementById('login-form');
     if (loginForm && loginForm.dataset.boundLive !== '1') {
